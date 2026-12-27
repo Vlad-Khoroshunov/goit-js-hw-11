@@ -4,7 +4,7 @@ import 'glightbox/dist/css/glightbox.min.css';
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
 
-const lightbox = GLightbox({ selector: '.gallery-link' });
+const lightbox = GLightbox({ selector: '.gallery-link', loop: true });
 
 function createCard({
   webformatURL,
@@ -17,7 +17,12 @@ function createCard({
 }) {
   return `
     <li class="gallery-item">
-      <a class="gallery-link" href="${largeImageURL}" data-type="image">
+      <a
+        class="gallery-link"
+        href="${largeImageURL}"
+        data-type="image"
+        data-description="${tags}"
+      >
         <img class="gallery-image" src="${webformatURL}" alt="${tags}" />
       </a>
       <ul class="stats">

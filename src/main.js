@@ -10,6 +10,7 @@ import {
 } from './js/render-functions.js';
 
 const form = document.querySelector('.form');
+const submitButton = form.querySelector('button');
 
 form.addEventListener('submit', handleSubmit);
 
@@ -25,6 +26,7 @@ function handleSubmit(event) {
 
   clearGallery();
   showLoader();
+  submitButton.disabled = true;
 
   getImagesByQuery(query)
     .then(({ hits }) => {
@@ -37,7 +39,10 @@ function handleSubmit(event) {
       createGallery(hits);
     })
     .catch(() => showError('Something went wrong. Please try again later!'))
-    .finally(hideLoader);
+    .finally(() => {
+      hideLoader();
+      submitButton.disabled = false;
+    });
 }
 
 function showError(message) {

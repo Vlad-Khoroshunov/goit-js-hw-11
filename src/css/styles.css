@@ -16,7 +16,7 @@ ul {
   list-style: none;
 }
 
-/* Form */
+
 .header {
   padding: 36px 16px;
 }
@@ -69,7 +69,12 @@ ul {
   background-color: #3a5ee0;
 }
 
-/* Gallery */
+.form button:disabled {
+  background-color: #808080;
+  cursor: not-allowed;
+}
+
+
 .container {
   max-width: 1160px;
   margin: 0 auto;
@@ -119,7 +124,7 @@ ul {
   display: block;
 }
 
-/* Loader: https://github.com/vineethtrv/css-loader */
+
 .loader {
   display: none;
   width: 48px;
